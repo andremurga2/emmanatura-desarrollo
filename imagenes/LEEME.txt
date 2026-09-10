@@ -1,0 +1,26 @@
+Convención de nombres sugerida para las imágenes de cada producto:
+
+  producto-01-a.jpg   (imagen principal, la que se ve en la tarjeta del catálogo)
+  producto-01-b.jpg
+  producto-01-c.jpg
+
+  producto-02-a.jpg
+  producto-02-b.jpg
+  producto-02-c.jpg
+
+  ...y así sucesivamente, usando el mismo "id" que el producto tiene en productos.json.
+
+Luego, en productos.json, referencias las rutas así:
+
+  "imagenes": [
+    "imagenes/producto-01-a.jpg",
+    "imagenes/producto-01-b.jpg",
+    "imagenes/producto-01-c.jpg"
+  ]
+
+Si un producto todavía no tiene fotos, deja "imagenes": [] (arreglo vacío) y el sitio
+mostrará automáticamente un cuadro de "Foto pendiente" en su lugar.
+
+Recomendación: comprime las fotos antes de subirlas (apunta a 150-300 KB por imagen,
+ancho máximo ~1000px) para que el sitio cargue rápido incluso con 100 productos.
+Herramientas gratuitas para esto: squoosh.app o tinypng.com.

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Ícono de la pestaña del navegador (favicon). Para cambiarlo, reemplaza los archivos favicon-*.png y favicon.ico en la carpeta del proyecto por tu propio logo (mismos nombres y tamaños). -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<title>emmanatura — producto</title>
+<meta name="description" id="meta-descripcion" content="Cosmética natural Natura — perfumería, cuerpo y rostro. Coordina tu pedido directo por WhatsApp.">
+<meta property="og:type" content="product">
+<meta property="og:title" id="og-titulo" content="emmanatura — producto">
+<meta property="og:description" id="og-descripcion" content="Cosmética natural Natura. Coordina tu pedido directo por WhatsApp.">
+<meta property="og:image" id="og-imagen" content="imagenes/HomenIdentidad-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2320301F'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23C89B3C' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .migas{ padding: 18px 6vw 0; font-size:0.85rem; color: var(--arcilla); }
+  .migas a{ text-decoration:none; color: var(--arcilla); }
+  .migas a:hover{ text-decoration:underline; }
+
+  .detalle-producto{ display:grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 24px 6vw 70px; align-items:start; }
+
+  .galeria{ position:relative; }
+  .galeria .imagen-principal{ aspect-ratio: 1/1; border-radius:16px; overflow:hidden; background: linear-gradient(135deg, var(--verde-botanico) 0%, var(--verde-botanico-oscuro) 100%); display:flex; align-items:center; justify-content:center; position:relative; }
+  .galeria .imagen-principal img{ width:100%; height:100%; object-fit:cover; cursor: zoom-in; transition: transform 0.25s ease; }
+  .galeria .imagen-principal img:hover{ transform: scale(1.04); }
+  .galeria .imagen-principal span{ color: var(--curcuma); font-family:'Fraunces',serif; font-style:italic; }
+  .flecha-galeria{ position:absolute; top:50%; transform: translateY(-50%); width:38px; height:38px; border-radius:50%; border:none; background: rgba(247,244,238,0.9); color: var(--verde-botanico); font-size:1.1rem; cursor:pointer; z-index:2; }
+  .flecha-galeria.izquierda{ left:12px; }
+  .flecha-galeria.derecha{ right:12px; }
+  .miniaturas{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .miniaturas img{ width:70px; height:70px; object-fit:cover; border-radius:10px; cursor:pointer; border: 2px solid transparent; }
+  .miniaturas img.activa{ border-color: var(--curcuma); }
+
+  #overlay-zoom{ position:fixed; inset:0; background: rgba(15,20,15,0.9); opacity:0; pointer-events:none; transition: opacity 0.2s; z-index:50; display:flex; align-items:center; justify-content:center; padding: 30px; }
+  #overlay-zoom.activo{ opacity:1; pointer-events:auto; }
+  #overlay-zoom img{ max-width:100%; max-height:100%; border-radius:12px; }
+  #cerrar-zoom{ position:absolute; top:20px; right:26px; background:none; border:none; color:#F7F4EE; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:6px; }
+  #cerrar-zoom svg{ width:22px; height:22px; }
+
+  .seccion-relacionados{ padding: 10px 6vw 70px; display:none; }
+  .titulo-seccion{ font-size:1.25rem; font-weight:600; margin-bottom:16px; }
+  .grid-relacionados{ display:grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap:18px; }
+  .franja-scroll{ display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; }
+  .franja-scroll .tarjeta-mini{ flex: 0 0 150px; }
+  .tarjeta-mini{ text-decoration:none; color:inherit; }
+  .tarjeta-mini-img{ aspect-ratio:1/1; border-radius:12px; overflow:hidden; background: var(--verde-botanico); }
+  .tarjeta-mini-img img{ width:100%; height:100%; object-fit:cover; }
+  .tarjeta-mini-nombre{ font-size:0.85rem; margin-top:6px; line-height:1.3; }
+  .tarjeta-mini-precio{ font-size:0.85rem; font-weight:600; margin-top:2px; }
+
+  .info-producto .vr-acciones{ display:flex; gap:10px; align-items:center; margin-top:4px; }
+  .btn-favorito{ width:48px; height:48px; border-radius:50%; border:1.5px solid var(--verde-botanico); background:none; color: var(--arcilla); cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .btn-favorito.activo{ color:#b23b3b; border-color:#b23b3b; }
+  .btn-favorito.activo svg{ fill: currentColor; }
+
+  .info-producto .etiqueta{ font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color: var(--arcilla); }
+  .info-producto h1{ font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight:600; margin: 10px 0 14px; }
+  .info-producto .precio{ font-size:1.5rem; font-weight:600; margin-bottom: 20px; }
+  .info-producto .descripcion{ color: var(--arcilla); line-height:1.7; margin-bottom: 26px; }
+  .descripcion p{ margin-bottom: 12px; }
+  .descripcion ul, .descripcion ol{ margin: 0 0 12px 20px; }
+  .descripcion li{ margin-bottom: 4px; }
+  .descripcion strong{ color: var(--verde-botanico); }
+  .descripcion a{ color: var(--curcuma); }
+  .descripcion h2, .descripcion h3, .descripcion h4{ font-family:'Fraunces',serif; color: var(--verde-botanico); margin: 20px 0 10px; }
+  .descripcion h2{ font-size:1.3rem; }
+  .descripcion h3{ font-size:1.1rem; }
+  .descripcion h4{ font-size:0.95rem; }
+  .descripcion table{ width:100%; border-collapse:collapse; margin: 14px 0; font-size:0.88rem; }
+  .descripcion th, .descripcion td{ text-align:left; padding: 8px 10px; border-bottom:1px solid var(--linea); }
+  .descripcion th{ color: var(--verde-botanico); font-weight:600; width:35%; }
+
+  .selector-cantidad{ display:flex; align-items:center; gap:14px; margin-bottom: 20px; }
+  .selector-cantidad button{ width:34px; height:34px; border-radius:50%; border:1px solid var(--verde-botanico); background:none; cursor:pointer; font-size:1.1rem; color: var(--verde-botanico); }
+  .selector-cantidad span{ font-weight:600; font-size:1.05rem; min-width: 20px; text-align:center; }
+
+  #btn-agregar{ background: var(--verde-botanico); color: var(--porcelana); border:none; padding: 14px 26px; border-radius:999px; font-weight:600; font-size:1rem; cursor:pointer; font-family:'Work Sans',sans-serif; flex:1; max-width:280px; }
+
+  #producto-no-encontrado{ padding: 80px 6vw; text-align:center; color: var(--arcilla); }
+
+  @media (max-width: 760px){
+    .detalle-producto{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false" onclick="alternarMenuMovil()">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a href="index.html" class="marca">emma<span>natura</span></a>
+  <nav class="nav-principal">
+    <a href="index.html">Inicio</a>
+    <a href="tienda.html">Tienda</a>
+    <a href="index.html#nosotros">Nosotros</a>
+    <a href="index.html#ubicaciones">Ubicaciones</a>
+  </nav>
+  <div class="cabecera-derecha">
+    <button id="btn-carrito" onclick="abrirCarrito()">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      Ver pedido <span id="contador-carrito">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="migas"><a href="tienda.html">Catálogo</a> / <span id="miga-nombre">Producto</span></div>
+
+<div id="contenido-producto"></div>
+
+<div class="seccion-relacionados" id="seccion-relacionados"></div>
+<div class="seccion-relacionados" id="seccion-vistos" style="display:none;"></div>
+
+<footer>emmanatura © 2026 — pedidos coordinados por WhatsApp</footer>
+
+<div id="overlay-zoom" onclick="cerrarZoom()">
+  <button id="cerrar-zoom" aria-label="Cerrar imagen ampliada" onclick="event.stopPropagation(); cerrarZoom()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="zoom-imagen-grande" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<div id="overlay" onclick="cerrarCarrito()"></div>
+<div id="panel-carrito">
+  <div class="carrito-header"><h2>Tu pedido</h2><button id="cerrar-carrito" aria-label="Cerrar carrito" onclick="cerrarCarrito()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="items-carrito"></div>
+  <div class="carrito-footer">
+    <div class="fila-total"><span>Total</span><span id="total-carrito">$0</span></div>
+    <button id="btn-whatsapp" onclick="enviarPedidoWhatsApp()">Enviar pedido por WhatsApp</button>
+    <p class="nota-envio">Te responderemos para coordinar pago y despacho.</p>
+  </div>
+</div>
+
+<script src="carrito.js"></script>
+<script src="interactivo.js"></script>
+<script>
+  let productoActual = null;
+  let cantidadSeleccionada = 1;
+
+  function obtenerIdDeUrl(){
+    const parametros = new URLSearchParams(window.location.search);
+    return Number(parametros.get("id"));
+  }
+
+  async function cargarProducto(){
+    const respuesta = await fetch("productos.json");
+    PRODUCTOS = await respuesta.json();
+    renderCarrito();
+
+    const id = obtenerIdDeUrl();
+    productoActual = PRODUCTOS.find(p => p.id === id);
+
+    if (!productoActual){
+      document.getElementById("contenido-producto").innerHTML =
+        `<div id="producto-no-encontrado">No encontramos ese producto. <a href="tienda.html">Volver al catálogo</a></div>`;
+      return;
+    }
+
+    document.title = `emmanatura — ${productoActual.nombre}`;
+    document.getElementById("miga-nombre").textContent = productoActual.nombre;
+    actualizarMetaProducto(productoActual);
+    renderDetalle();
+
+    registrarVisto(productoActual.id);
+    pintarRelacionados("seccion-relacionados", productoActual);
+    pintarVistosRecientemente("seccion-vistos", productoActual.id);
+  }
+
+  // Actualiza <title>, meta description y Open Graph con los datos del producto,
+  // para que al compartir el link (WhatsApp, redes) se vea el nombre, precio y foto correctos.
+  function actualizarMetaProducto(p){
+    const resumen = (p.ficha && p.ficha.resumen) ? p.ficha.resumen : (p.descripcion || "Cosmética natural Natura.");
+    const descripcionCorta = `${formatoPrecio(p.precio)} — ${resumen}`.slice(0, 160);
+    document.getElementById("meta-descripcion").setAttribute("content", descripcionCorta);
+    document.getElementById("og-titulo").setAttribute("content", `${p.nombre} — emmanatura`);
+    document.getElementById("og-descripcion").setAttribute("content", descripcionCorta);
+    const img = primeraImagen(p);
+    if (img) document.getElementById("og-imagen").setAttribute("content", img);
+  }
+
+  async function renderDetalle(){
+    const p = productoActual;
+    const imagenes = p.imagenes || [];
+    inicializarGaleria(imagenes);
+
+    document.getElementById("contenido-producto").innerHTML = `
+      <div class="detalle-producto">
+        <div class="galeria">
+          <div class="imagen-principal" id="imagen-principal">
+            ${imagenes[0] ? `<img src="${variante(imagenes[0], 800)}" srcset="${srcsetProducto(imagenes[0])}" sizes="(max-width: 760px) 92vw, 44vw" alt="${p.nombre}" onclick="abrirZoom('${imagenes[0]}')" onerror="manejarErrorImagen(this)">` : svgFrasco()}
+          </div>
+          ${imagenes.length > 1 ? `
+            <button type="button" class="flecha-galeria izquierda" aria-label="Imagen anterior" onclick="moverGaleria(-1)">‹</button>
+            <button type="button" class="flecha-galeria derecha" aria-label="Imagen siguiente" onclick="moverGaleria(1)">›</button>
+          ` : ""}
+          <div class="miniaturas" id="miniaturas">
+            ${imagenes.map((img, i) => `<img src="${variante(img, 400)}" class="${i === 0 ? 'activa' : ''}" alt="Miniatura ${i + 1} de ${p.nombre}" onclick="mostrarImagenGaleria(${i})" onerror="manejarErrorImagen(this)">`).join("")}
+          </div>
+        </div>
+        <div class="info-producto">
+          <span class="etiqueta">${p.categoria || ""}</span>
+          <h1>${p.nombre}</h1>
+          <div class="precio">${formatoPrecio(p.precio)}</div>
+          <div class="descripcion" id="contenedor-descripcion">Cargando descripción...</div>
+          <div class="selector-cantidad">
+            <button type="button" aria-label="Disminuir cantidad" onclick="cambiarCantidadSeleccionada(-1)">−</button>
+            <span id="cantidad-seleccionada">1</span>
+            <button type="button" aria-label="Aumentar cantidad" onclick="cambiarCantidadSeleccionada(1)">+</button>
+          </div>
+          <div class="vr-acciones">
+            <button id="btn-agregar" onclick="agregarProductoActual()">Agregar al pedido</button>
+            ${htmlBotonFavorito(p.id)}
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Prioridad: 1) "ficha" estructurada (la forma recomendada para la mayoría de productos),
+    // 2) "descripcion_html" (archivo aparte, para casos muy personalizados),
+    // 3) "descripcion" (texto simple, para productos sin mucho detalle).
+    const contenedorDescripcion = document.getElementById("contenedor-descripcion");
+    if (p.ficha){
+      contenedorDescripcion.innerHTML = construirFichaHtml(p.ficha);
+    } else if (p.descripcion_html){
+      try {
+        const respuesta = await fetch(p.descripcion_html);
+        contenedorDescripcion.innerHTML = await respuesta.text();
+      } catch (error) {
+        contenedorDescripcion.textContent = "No se pudo cargar la descripción.";
+        console.error(error);
+      }
+    } else {
+      contenedorDescripcion.innerHTML = p.descripcion || "Sin descripción disponible.";
+    }
+  }
+
+  // Arma el HTML estándar de ficha de producto a partir de campos simples del JSON.
+  // Todos los campos de "ficha" son opcionales: solo se muestra la sección si el dato existe.
+  function construirFichaHtml(ficha){
+    let html = "";
+
+    if (ficha.resumen){
+      html += `<p>${ficha.resumen}</p>`;
+    }
+
+    if (ficha.descripcion){
+      html += `<h3>Descripción</h3><p>${ficha.descripcion}</p>`;
+    }
+
+    if (ficha.caracteristicas){
+      const filas = Object.entries(ficha.caracteristicas)
+        .map(([clave, valor]) => `<tr><th>${clave}</th><td>${valor}</td></tr>`)
+        .join("");
+      html += `<h3>Características</h3><table><tbody>${filas}</tbody></table>`;
+    }
+
+    if (ficha.modo_uso){
+      html += `<h3>Modo de uso</h3><p>${ficha.modo_uso}</p>`;
+    }
+
+    if (ficha.notas && ficha.notas.length > 0){
+      const items = ficha.notas.map(nota => `<li>${nota}</li>`).join("");
+      html += `<ul>${items}</ul>`;
+    }
+
+    return html || "Sin descripción disponible.";
+  }
+
+  function cambiarCantidadSeleccionada(delta){
+    cantidadSeleccionada = Math.max(1, cantidadSeleccionada + delta);
+    document.getElementById("cantidad-seleccionada").textContent = cantidadSeleccionada;
+  }
+
+  function agregarProductoActual(){
+    agregarAlCarrito(productoActual.id, cantidadSeleccionada);
+    cantidadSeleccionada = 1;
+    document.getElementById("cantidad-seleccionada").textContent = 1;
+  }
+
+  cargarProducto();
+</script>
+
+</body>
+</html>

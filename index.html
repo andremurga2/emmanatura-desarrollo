@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Ícono de la pestaña del navegador (favicon). Para cambiarlo, reemplaza los archivos favicon-*.png y favicon.ico en la carpeta del proyecto por tu propio logo (mismos nombres y tamaños). -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<title>emmanatura — cosmética natural</title>
+<meta name="description" content="Cosmética natural Natura en Chile: perfumería, cuerpo y rostro. Arma tu pedido en el catálogo y coordínalo directo por WhatsApp, sin pasarelas ni vueltas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="emmanatura — cosmética natural">
+<meta property="og:description" content="Perfumería, cuerpo y rostro Natura, con ingredientes que reconoces. Pedidos coordinados directo por WhatsApp.">
+<meta property="og:image" content="imagenes/HomenIdentidad-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2320301F'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23C89B3C' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .hero-home{
+    padding: 70px 6vw 60px; display:grid; grid-template-columns: 1.1fr 0.9fr; gap:50px;
+    align-items:center; border-bottom: 1px solid var(--linea);
+  }
+  .hero-home h1{ font-size: clamp(2rem, 4vw, 3.1rem); font-weight:600; line-height:1.15; }
+  .hero-home p{ margin-top:16px; color: var(--arcilla); font-size:1.05rem; max-width:460px; }
+  .hero-home .acciones{ display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
+  .btn-primario{ background: var(--verde-botanico); color: var(--porcelana); border:none; padding: 13px 26px; border-radius:999px; font-weight:600; font-size:0.95rem; text-decoration:none; display:inline-block; }
+  .btn-secundario{ border: 1.5px solid var(--verde-botanico); color: var(--verde-botanico); padding: 12px 24px; border-radius:999px; font-weight:600; font-size:0.95rem; text-decoration:none; display:inline-block; }
+  .hero-home-visual{ aspect-ratio: 4/3; border-radius:20px; background: linear-gradient(135deg, var(--verde-botanico) 0%, var(--verde-botanico-oscuro) 100%); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .hero-home-visual img{ width:100%; height:100%; object-fit:cover; }
+
+  section.pagina{ padding: 64px 6vw; }
+  section.pagina.franja{ background: var(--porcelana); }
+  .titulo-pagina{ font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight:600; margin-bottom:14px; }
+  .subtitulo-pagina{ color: var(--arcilla); max-width:560px; margin-bottom:36px; line-height:1.7; }
+
+  /* Sobre nosotros */
+  .nosotros-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:start; }
+  .nosotros-grid p{ color: var(--arcilla); line-height:1.8; margin-bottom:14px; }
+  .lista-motivos{ list-style:none; display:flex; flex-direction:column; gap:16px; margin-top:6px; }
+  .lista-motivos li{ display:flex; gap:12px; align-items:flex-start; color: var(--verde-botanico); font-weight:500; }
+  .lista-motivos svg{ flex-shrink:0; margin-top:2px; color: var(--curcuma); }
+  .lista-motivos span{ font-weight:400; color: var(--arcilla); display:block; font-size:0.9rem; margin-top:2px; }
+
+  /* Categorías destacadas */
+  .grid-categorias{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:22px; }
+  .tarjeta-categoria{ position:relative; aspect-ratio: 4/3; border-radius:16px; overflow:hidden; text-decoration:none; display:flex; align-items:flex-end; padding:20px; background: linear-gradient(135deg, var(--verde-botanico) 0%, var(--verde-botanico-oscuro) 100%); }
+  .tarjeta-categoria img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.75; }
+  .tarjeta-categoria::after{ content:""; position:absolute; inset:0; background: linear-gradient(to top, rgba(23,35,23,0.75), transparent 60%); }
+  .tarjeta-categoria span{ position:relative; z-index:1; color: var(--porcelana); font-family:'Fraunces',serif; font-size:1.3rem; font-weight:600; }
+  .tarjeta-categoria span small{ display:block; font-family:'Work Sans',sans-serif; font-size:0.75rem; font-weight:500; opacity:0.85; margin-top:2px; }
+
+  /* Vitrina de productos */
+  .franja-scroll{ display:flex; gap:18px; overflow-x:auto; padding-bottom:10px; }
+  .tarjeta-mini{ flex: 0 0 170px; text-decoration:none; color:inherit; }
+  .tarjeta-mini-img{ aspect-ratio:1/1; border-radius:12px; overflow:hidden; background: var(--verde-botanico); }
+  .tarjeta-mini-img img{ width:100%; height:100%; object-fit:cover; }
+  .tarjeta-mini-nombre{ font-size:0.85rem; margin-top:8px; line-height:1.3; }
+  .tarjeta-mini-precio{ font-size:0.85rem; font-weight:600; margin-top:2px; }
+
+  /* Ubicaciones */
+  .grid-ubicaciones{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px; }
+  .tarjeta-ubicacion{ background: var(--cuarcita); border:1px solid var(--linea); border-radius:16px; overflow:hidden; }
+  .tarjeta-ubicacion iframe{ width:100%; height:190px; border:0; display:block; filter: grayscale(0.15); }
+  .tarjeta-ubicacion .datos{ padding:18px 20px 22px; }
+  .tarjeta-ubicacion h3{ font-size:1.05rem; font-weight:600; margin-bottom:6px; }
+  .tarjeta-ubicacion p{ color: var(--arcilla); font-size:0.88rem; line-height:1.6; }
+  .tarjeta-ubicacion .horario{ margin-top:8px; color: var(--verde-botanico); font-weight:500; }
+
+  .aviso-editable{ background: rgba(200,155,60,0.14); border: 1px dashed var(--curcuma); color: var(--arcilla); font-size:0.82rem; padding:10px 14px; border-radius:10px; margin-bottom:30px; }
+
+  /* Animación sutil al entrar en pantalla */
+  .reveal{ opacity:0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible{ opacity:1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  @media (max-width: 760px){
+    .hero-home{ grid-template-columns: 1fr; padding-top:44px; }
+    .hero-home-visual{ order:-1; }
+    .nosotros-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false" onclick="alternarMenuMovil()">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a href="index.html" class="marca">emma<span>natura</span></a>
+  <nav class="nav-principal">
+    <a href="index.html" class="activo">Inicio</a>
+    <a href="tienda.html">Tienda</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#ubicaciones">Ubicaciones</a>
+  </nav>
+  <div class="cabecera-derecha">
+    <button id="btn-carrito" onclick="abrirCarrito()">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      Ver pedido <span id="contador-carrito">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero-home">
+  <div>
+    <h1>Cuidado de la piel con ingredientes que reconoces.</h1>
+    <p>Seleccionamos productos de perfumería, cuerpo y rostro, y coordinamos cada pedido directo por WhatsApp: sin pasarelas, sin vueltas, con atención personalizada de principio a fin.</p>
+    <div class="acciones">
+      <a class="btn-primario" href="tienda.html">Ver catálogo</a>
+      <a class="btn-secundario" href="#nosotros">Conócenos</a>
+    </div>
+  </div>
+  <div class="hero-home-visual" id="hero-visual"></div>
+</section>
+
+<!-- ============ SOBRE NOSOTROS ============ -->
+<!-- Texto de ejemplo: reemplázalo por la historia real de tu marca antes de publicar. -->
+<section class="pagina reveal" id="nosotros">
+  <h2 class="titulo-pagina">Sobre nosotros</h2>
+  <div class="nosotros-grid">
+    <div>
+      <p>emmanatura nació para acercar los productos a quienes buscan una rutina de cuidado personal con ingredientes reconocibles y de origen botánico. Trabajamos con líneas de perfumería, cuerpo y rostro, cuidando que cada producto llegue en buen estado y a tiempo.</p>
+      <p>Todo el proceso de compra es simple: eliges tus productos en el catálogo, armas tu pedido y lo coordinamos contigo directamente por WhatsApp para definir pago y despacho — sin intermediarios ni letras chicas.</p>
+    </div>
+    <ul class="lista-motivos">
+      <li>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <div>Productos originales <span>Perfumería, cremas, etc. siempre verificados antes de despachar.</span></div>
+      </li>
+      <li>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <div>Atención directa por WhatsApp<span>Coordinamos pago y despacho contigo, sin formularios eternos.</span></div>
+      </li>
+      <li>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <div>Ingredientes de origen botánico<span>Fórmulas inspiradas en activos latinoamericanos como buriti, açaí y castaña.</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CATEGORÍAS DESTACADAS ============ -->
+<section class="pagina franja reveal">
+  <h2 class="titulo-pagina">Explora por categoría</h2>
+  <p class="subtitulo-pagina">Encuentra justo lo que buscas: fragancias, cuidado corporal o rutina facial.</p>
+  <div class="grid-categorias" id="grid-categorias"></div>
+</section>
+
+<!-- ============ VITRINA DE PRODUCTOS ============ -->
+<section class="pagina reveal">
+  <h2 class="titulo-pagina">Algunos de nuestros productos</h2>
+  <p class="subtitulo-pagina">Una muestra del catálogo — puedes ver todo en la tienda.</p>
+  <div class="franja-scroll" id="vitrina-productos"></div>
+</section>
+
+<!-- ============ UBICACIONES ============ -->
+<!-- Direcciones de ejemplo: reemplázalas por tus ubicaciones reales antes de publicar. -->
+<section class="pagina franja reveal" id="ubicaciones">
+  <h2 class="titulo-pagina">Dónde encontrarnos</h2>
+  <p class="subtitulo-pagina">Puntos de retiro y atención. Coordina siempre el horario exacto por WhatsApp antes de ir.</p>
+  <div class="grid-ubicaciones" id="grid-ubicaciones"></div>
+</section>
+
+<footer>emmanatura © 2026 — pedidos coordinados por WhatsApp</footer>
+
+<div id="overlay" onclick="cerrarCarrito()"></div>
+<div id="panel-carrito">
+  <div class="carrito-header"><h2>Tu pedido</h2><button id="cerrar-carrito" aria-label="Cerrar carrito" onclick="cerrarCarrito()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="items-carrito"></div>
+  <div class="carrito-footer">
+    <div class="fila-total"><span>Total</span><span id="total-carrito">$0</span></div>
+    <button id="btn-whatsapp" onclick="enviarPedidoWhatsApp()">Enviar pedido por WhatsApp</button>
+    <p class="nota-envio">Te responderemos para coordinar pago y despacho.</p>
+  </div>
+</div>
+
+<script src="carrito.js"></script>
+<script src="interactivo.js"></script>
+<script>
+  // ---------------- Ubicaciones (EDITAR con tus datos reales) ----------------
+  // Cómo cambiar la ubicación de cada mapa:
+  // 1. Cambia el texto de "direccion" por la dirección real (ej: "Av. Providencia 1234, Providencia, Santiago").
+  //    El mapa se genera automáticamente a partir de ese texto, no hay que tocar el iframe ni buscar coordenadas.
+  // 2. Cambia "nombre" y "horario" por los datos reales de ese punto de retiro.
+  // 3. Este arreglo tiene 2 ubicaciones (2 mapas). Si quieres agregar una tercera, copia un bloque { ... } completo
+  //    (con su coma antes) y pégalo dentro de los corchetes [ ]; si quieres dejar solo 1, borra uno de los bloques.
+  const UBICACIONES = [
+    {
+      nombre: "Metro Hospitales Linea 3 (Preguntar Disponibilidad)",
+      direccion: "8380416 Independencia, Región Metropolitana",
+      horario: "Lun a Vie, 10:00–20:00 (coordinar por WhatsApp)"
+    },
+    {
+      nombre: "Metro Plaza Chacabuco Linea 3 (Preguntar Disponibilidad)",
+      direccion: "Av. Independencia 2054, Independencia, Región Metropolitana",
+      horario: "Lun a Vie, 11:00–20:00 (coordinar por WhatsApp)"
+    }
+  ];
+
+  function pintarUbicaciones(){
+    const contenedor = document.getElementById("grid-ubicaciones");
+    contenedor.innerHTML = UBICACIONES.map(u => {
+      const consulta = encodeURIComponent(u.direccion);
+      return `
+        <div class="tarjeta-ubicacion">
+          <iframe src="https://www.google.com/maps?q=${consulta}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="datos">
+            <h3>${u.nombre}</h3>
+            <p>${u.direccion}</p>
+            <p class="horario">${u.horario}</p>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function pintarCategorias(){
+    const categorias = [...new Set(PRODUCTOS.map(p => p.categoria).filter(Boolean))].sort();
+    const contenedor = document.getElementById("grid-categorias");
+    contenedor.innerHTML = categorias.map(cat => {
+      const cantidad = PRODUCTOS.filter(p => p.categoria === cat).length;
+      const ejemplo = PRODUCTOS.find(p => p.categoria === cat && primeraImagen(p));
+      const img = ejemplo ? primeraImagen(ejemplo) : null;
+      return `
+        <a class="tarjeta-categoria" href="tienda.html?categoria=${encodeURIComponent(cat)}">
+          ${img ? `<img src="${variante(img, 800)}" srcset="${srcsetProducto(img)}" sizes="(max-width: 640px) 45vw, 300px" alt="${cat}" onerror="this.remove()">` : ""}
+          <span>${cat} <small>(${cantidad})</small></span>
+        </a>
+      `;
+    }).join("");
+  }
+
+  function pintarVitrina(){
+    const contenedor = document.getElementById("vitrina-productos");
+    // Priorizamos productos con foto real para que la vitrina de la home se vea siempre bien.
+    const conFoto = PRODUCTOS.filter(p => primeraImagen(p));
+    const muestra = (conFoto.length >= 8 ? conFoto : PRODUCTOS).slice(0, 8);
+    contenedor.innerHTML = muestra.map(p => `
+      <a class="tarjeta-mini" href="producto.html?id=${p.id}">
+        <div class="tarjeta-mini-img">${primeraImagen(p) ? imgProducto(primeraImagen(p), p.nombre, "170px") : svgFrasco()}</div>
+        <div class="tarjeta-mini-nombre">${p.nombre}</div>
+        <div class="tarjeta-mini-precio">${formatoPrecio(p.precio)}</div>
+      </a>
+    `).join("");
+  }
+
+  function pintarVisualHero(){
+    if (!PRODUCTOS.length) return;
+    const conFoto = PRODUCTOS.find(p => primeraImagen(p));
+    if (conFoto){
+      const img = primeraImagen(conFoto);
+      document.getElementById("hero-visual").innerHTML = `<img src="${variante(img, 800)}" srcset="${srcsetProducto(img)}" sizes="(max-width: 760px) 92vw, 46vw" alt="${conFoto.nombre}" onerror="this.parentElement.innerHTML=''">`;
+    }
+  }
+
+  async function iniciar(){
+    try {
+      const respuesta = await fetch("productos.json");
+      // Se ocultan por ahora los productos sin precio cargado (valor 0)
+      // y los que aún no tienen ninguna foto cargada.
+      // Para volver a mostrarlos, borra la parte ".filter(...)" de abajo.
+      PRODUCTOS = (await respuesta.json()).filter(p => p.precio > 0 && primeraImagen(p));
+      renderCarrito();
+      pintarCategorias();
+      pintarVitrina();
+      pintarVisualHero();
+    } catch (error){
+      console.error(error);
+    }
+    pintarUbicaciones();
+    activarAnimacionesScroll();
+  }
+
+  function activarAnimacionesScroll(){
+    const elementos = document.querySelectorAll(".reveal");
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach(entrada => {
+        if (entrada.isIntersecting){
+          entrada.target.classList.add("visible");
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    elementos.forEach(el => observador.observe(el));
+  }
+
+  iniciar();
+</script>
+
+</body>
+</html>
