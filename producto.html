@@ -8,10 +8,10 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<title>emmanatura — producto</title>
+<title>emmatura — producto</title>
 <meta name="description" id="meta-descripcion" content="Cosmética natural Natura — perfumería, cuerpo y rostro. Coordina tu pedido directo por WhatsApp.">
 <meta property="og:type" content="product">
-<meta property="og:title" id="og-titulo" content="emmanatura — producto">
+<meta property="og:title" id="og-titulo" content="emmatura — producto">
 <meta property="og:description" id="og-descripcion" content="Cosmética natural Natura. Coordina tu pedido directo por WhatsApp.">
 <meta property="og:image" id="og-imagen" content="imagenes/HomenIdentidad-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -118,7 +118,7 @@
 <div class="seccion-relacionados" id="seccion-relacionados"></div>
 <div class="seccion-relacionados" id="seccion-vistos" style="display:none;"></div>
 
-<footer>emmanatura © 2026 — pedidos coordinados por WhatsApp</footer>
+<footer>emmatura © 2026 — pedidos coordinados por WhatsApp</footer>
 
 <div id="overlay-zoom" onclick="cerrarZoom()">
   <button id="cerrar-zoom" aria-label="Cerrar imagen ampliada" onclick="event.stopPropagation(); cerrarZoom()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -161,7 +161,7 @@
       return;
     }
 
-    document.title = `emmanatura — ${productoActual.nombre}`;
+    document.title = `emmatura — ${productoActual.nombre}`;
     document.getElementById("miga-nombre").textContent = productoActual.nombre;
     actualizarMetaProducto(productoActual);
     renderDetalle();
@@ -177,7 +177,7 @@
     const resumen = (p.ficha && p.ficha.resumen) ? p.ficha.resumen : (p.descripcion || "Cosmética natural Natura.");
     const descripcionCorta = `${formatoPrecio(p.precio)} — ${resumen}`.slice(0, 160);
     document.getElementById("meta-descripcion").setAttribute("content", descripcionCorta);
-    document.getElementById("og-titulo").setAttribute("content", `${p.nombre} — emmanatura`);
+    document.getElementById("og-titulo").setAttribute("content", `${p.nombre} — emmatura`);
     document.getElementById("og-descripcion").setAttribute("content", descripcionCorta);
     const img = primeraImagen(p);
     if (img) document.getElementById("og-imagen").setAttribute("content", img);
