@@ -1,5 +1,5 @@
 // Reemplaza por tu número real, formato 569XXXXXXXX
-const NUMERO_WHATSAPP = "56932766630";
+const NUMERO_WHATSAPP = "56981973991";
 
 // Cada página (index.html, producto.html) debe cargar productos.json
 // y guardar el resultado en esta variable global antes de usar el carrito.
