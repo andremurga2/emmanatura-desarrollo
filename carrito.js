@@ -202,21 +202,25 @@ document.addEventListener("DOMContentLoaded", () => pintarBotonFlotanteWhatsApp(
 function alternarMenuMovil(){
   const nav = document.querySelector(".nav-principal");
   const boton = document.getElementById("btn-menu-movil");
+  const fondo = document.querySelector(".fondo-menu-movil");
   if (!nav || !boton) return;
   const abierto = nav.classList.toggle("abierto");
   boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+  fondo?.classList.toggle("visible", abierto);
 }
 
-// Cierra el menú móvil al elegir un link o al agrandar la ventana
+function cerrarMenuMovil(){
+  document.querySelector(".nav-principal")?.classList.remove("abierto");
+  document.getElementById("btn-menu-movil")?.setAttribute("aria-expanded", "false");
+  document.querySelector(".fondo-menu-movil")?.classList.remove("visible");
+}
+
+// Cierra el menú móvil al elegir un link, al tocar afuera, o al agrandar la ventana
 document.addEventListener("click", (evento) => {
-  if (evento.target.matches(".nav-principal a")){
-    document.querySelector(".nav-principal")?.classList.remove("abierto");
-    document.getElementById("btn-menu-movil")?.setAttribute("aria-expanded", "false");
+  if (evento.target.matches(".nav-principal a") || evento.target.matches(".fondo-menu-movil")){
+    cerrarMenuMovil();
   }
 });
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 640){
-    document.querySelector(".nav-principal")?.classList.remove("abierto");
-    document.getElementById("btn-menu-movil")?.setAttribute("aria-expanded", "false");
-  }
+  if (window.innerWidth > 640) cerrarMenuMovil();
 });
