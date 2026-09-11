@@ -199,25 +199,23 @@ function pintarBotonFlotanteWhatsApp(mensaje = "Hola, tengo una consulta sobre s
 document.addEventListener("DOMContentLoaded", () => pintarBotonFlotanteWhatsApp());
 
 // ---------------- Menú móvil (compartido en todas las páginas) ----------------
+// Al abrirse, el menú empuja el contenido de la página hacia abajo (no flota encima).
 function alternarMenuMovil(){
   const nav = document.querySelector(".nav-principal");
   const boton = document.getElementById("btn-menu-movil");
-  const fondo = document.querySelector(".fondo-menu-movil");
   if (!nav || !boton) return;
   const abierto = nav.classList.toggle("abierto");
   boton.setAttribute("aria-expanded", abierto ? "true" : "false");
-  fondo?.classList.toggle("visible", abierto);
 }
 
 function cerrarMenuMovil(){
   document.querySelector(".nav-principal")?.classList.remove("abierto");
   document.getElementById("btn-menu-movil")?.setAttribute("aria-expanded", "false");
-  document.querySelector(".fondo-menu-movil")?.classList.remove("visible");
 }
 
-// Cierra el menú móvil al elegir un link, al tocar afuera, o al agrandar la ventana
+// Cierra el menú móvil al elegir un link, o al agrandar la ventana
 document.addEventListener("click", (evento) => {
-  if (evento.target.matches(".nav-principal a") || evento.target.matches(".fondo-menu-movil")){
+  if (evento.target.matches(".nav-principal a")){
     cerrarMenuMovil();
   }
 });

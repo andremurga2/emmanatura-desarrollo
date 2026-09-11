@@ -26,19 +26,22 @@ header{
 .nav-principal a:hover{ color: var(--verde-botanico); }
 .nav-principal a.activo{ color: var(--verde-botanico); border-bottom-color: var(--curcuma); }
 .cabecera-derecha{ display:flex; align-items:center; gap:14px; }
+
 .btn-menu-movil{ display:none; background:none; border:none; color: var(--verde-botanico); cursor:pointer; padding:6px; align-items:center; justify-content:center; order:-1; margin-right:6px; }
-.fondo-menu-movil{ display:none; position:fixed; inset:0; background: rgba(32,48,31,0.45); z-index:8; }
-.fondo-menu-movil.visible{ display:block; }
+/* El fondo oscuro ya no se usa: el menú ahora empuja el contenido en vez de flotar encima. */
+.fondo-menu-movil{ display:none; }
 @media (max-width: 640px){
-  header{ flex-wrap:wrap; position:relative; }
+  header{ flex-wrap:wrap; }
   .btn-menu-movil{ display:flex; }
   .nav-principal{
-    display:none; position:absolute; top:100%; left:0; right:0;
-    width:auto; flex:none; margin:0; padding: 8px 6vw 14px;
-    background: var(--cuarcita); border-bottom: 1px solid var(--linea);
-    flex-direction:column; align-items:stretch; gap:0; z-index:20;
+    order:10; width:100%; flex:none; margin:0; padding:0 0 0 0;
+    flex-direction:column; align-items:stretch; gap:0;
+    max-height:0; opacity:0; overflow:hidden;
+    transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.35s ease;
   }
-  .nav-principal.abierto{ display:flex; }
+  .nav-principal.abierto{
+    max-height:260px; opacity:1; margin-top:14px;
+  }
   .nav-principal a{ padding:12px 0; border-bottom:1px solid var(--linea); }
 }
 #btn-carrito{
