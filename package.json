@@ -1,0 +1,8 @@
+{
+  "name": "emmanatura",
+  "private": true,
+  "description": "Tienda emmatura + inventario",
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
+  }
+}

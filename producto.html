@@ -139,6 +139,7 @@
 
 <script src="carrito.js"></script>
 <script src="interactivo.js"></script>
+<script src="stock-catalogo.js"></script>
 <script>
   let productoActual = null;
   let cantidadSeleccionada = 1;
@@ -152,6 +153,7 @@
     const respuesta = await fetch("productos.json");
     PRODUCTOS = await respuesta.json();
     renderCarrito();
+    await cargarStock();
 
     const id = obtenerIdDeUrl();
     productoActual = PRODUCTOS.find(p => p.id === id);
@@ -207,6 +209,7 @@
           <span class="etiqueta">${p.categoria || ""}</span>
           <h1>${p.nombre}</h1>
           <div class="precio">${formatoPrecio(p.precio)}</div>
+          ${etiquetaStock(p.id, "linea")}
           <div class="descripcion" id="contenedor-descripcion">Cargando descripción...</div>
           <div class="selector-cantidad">
             <button type="button" aria-label="Disminuir cantidad" onclick="cambiarCantidadSeleccionada(-1)">−</button>

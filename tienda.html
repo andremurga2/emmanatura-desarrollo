@@ -213,6 +213,7 @@
 
 <script src="carrito.js"></script>
 <script src="interactivo.js"></script>
+<script src="stock-catalogo.js"></script>
 <script>
   let PRODUCTOS_FILTRADOS = [];
   let categoriaActiva = "";
@@ -249,6 +250,8 @@
       pintarVistosRecientemente("seccion-vistos");
       aplicarFiltros();
       renderCarrito();
+      // Etiquetas de stock: se cargan aparte y repintan sin bloquear el catálogo.
+      cargarStock().then(() => { if (PRODUCTOS_FILTRADOS.length) renderCatalogo(); });
     } catch (error) {
       document.getElementById("grid-productos").innerHTML = "<p>No se pudo cargar el catálogo.</p>";
       console.error(error);
@@ -393,6 +396,7 @@
         <a class="producto" href="producto.html?id=${p.id}">
           <div class="img">
             ${img ? imgProducto(img, p.nombre, "(max-width: 640px) 88vw, (max-width: 900px) 45vw, 220px") : svgFrasco()}
+            ${etiquetaStock(p.id)}
             <button type="button" class="btn-vista-rapida" onclick="event.preventDefault(); event.stopPropagation(); abrirVistaRapida(${p.id})">Vista rápida</button>
           </div>
           ${htmlBotonFavorito(p.id)}
